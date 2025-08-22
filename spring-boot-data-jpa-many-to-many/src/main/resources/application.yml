@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/book-store
+    username: postgres
+    password: shiv@11
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update   # Can be: none, validate, update, create, create-drop
+    show-sql: true        # Show SQL queries in console
+    properties:
+      hibernate:
+        format_sql: true  # Pretty-print SQL logs
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  application:
+    name: SPRING-BOOT-DATA-JPA-MANY-TO-MANY-RELATIONSHIP
+# Optional: Logging SQL output with values
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
